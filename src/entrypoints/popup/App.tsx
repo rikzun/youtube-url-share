@@ -12,10 +12,10 @@ export interface Store {
 
 export function App() {
     const store = createStore<Store>({
-        keepTimestamp: true,
-        keepList: false,
-        keepShareFeature: false,
-        replaceShare: true
+        keepTimestamp: Storage.keepTimestamp.fallback,
+        keepList: Storage.keepList.fallback,
+        keepShareFeature: Storage.keepShareFeature.fallback,
+        replaceShare: Storage.replaceShare.fallback
     })
 
     onMount(async() => {
